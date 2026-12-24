@@ -219,6 +219,128 @@ section[hidden]{display:none}
     padding: 10px;
   }
 }
+
+/* ===== CIRILA FUTURISTIC INTERFACE ===== */
+
+:root {
+  --cirila-blue: #00d9ff;
+  --cirila-glow: rgba(0,217,255,0.35);
+  --cirila-dark: #030711;
+}
+
+html {
+  background: var(--cirila-dark);
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 50% 0%, #102c50 0%, transparent 48%),
+    linear-gradient(145deg, #030711, #071426 55%, #02050c) !important;
+  color: #eafaff !important;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+}
+
+header {
+  background: rgba(4,15,31,0.88);
+  border: 1px solid rgba(0,217,255,0.25);
+  border-radius: 18px;
+  padding: 24px 16px;
+  margin: 12px;
+  box-shadow: 0 0 25px var(--cirila-glow);
+  text-align: center;
+}
+
+header h1 {
+  color: var(--cirila-blue) !important;
+  letter-spacing: 5px;
+  text-shadow: 0 0 12px var(--cirila-blue);
+  font-size: 32px;
+}
+
+header p {
+  color: #9bd9ee;
+  letter-spacing: 2px;
+}
+
+header .small {
+  color: var(--cirila-blue);
+  letter-spacing: 3px;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px;
+}
+
+button {
+  background: linear-gradient(135deg, #09294b, #061324) !important;
+  color: #bdf5ff !important;
+  border: 1px solid rgba(0,217,255,0.55) !important;
+  border-radius: 10px !important;
+  padding: 11px 15px !important;
+  box-shadow: 0 0 10px rgba(0,217,255,0.12);
+  transition: 0.25s ease;
+}
+
+button:active {
+  background: #07517a !important;
+  box-shadow: 0 0 20px var(--cirila-blue);
+}
+
+main {
+  padding: 12px;
+}
+
+section, article, .card {
+  background: rgba(8,24,43,0.82);
+  border: 1px solid rgba(0,217,255,0.2);
+  border-radius: 15px;
+  padding: 16px;
+  margin-bottom: 14px;
+  box-shadow: 0 0 15px rgba(0,130,255,0.08);
+}
+
+h2, h3 {
+  color: var(--cirila-blue);
+  text-shadow: 0 0 8px rgba(0,217,255,0.3);
+}
+
+input, textarea, select {
+  background: #061426 !important;
+  color: #eafaff !important;
+  border: 1px solid rgba(0,217,255,0.4) !important;
+  border-radius: 9px !important;
+  padding: 11px !important;
+  max-width: 100%;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--cirila-blue) !important;
+  box-shadow: 0 0 12px var(--cirila-glow);
+}
+
+@media (max-width: 480px) {
+  header h1 {
+    font-size: 27px;
+    letter-spacing: 3px;
+  }
+
+  nav button {
+    flex: 1 1 40%;
+  }
+
+  main {
+    padding: 8px;
+  }
+}
+
+/* ===== END CIRILA VISUAL IDENTITY ===== */
  
 </style>
 </head>
