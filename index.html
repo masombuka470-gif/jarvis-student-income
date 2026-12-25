@@ -950,6 +950,17 @@ if ('serviceWorker' in navigator) {
   </div>
 
   <div class="jm-section">
+    <div class="card" id="monthly-goal-card">
+  <h3>MONTHLY INCOME GOAL</h3>
+  <p>Target: R10,000</p>
+  <h2 id="monthly-goal-progress">R0 / R10,000</h2>
+  <div style="background:#222;border-radius:20px;height:14px;overflow:hidden;">
+    <div id="monthly-goal-bar"
+      style="background:#00e5ff;width:0%;height:100%;transition:width .4s;">
+    </div>
+  </div>
+  <p id="monthly-goal-remaining">R10,000 remaining</p>
+    </div>
     <h3>ADD TRANSACTION</h3>
 
     <form id="jm-form">
