@@ -1103,7 +1103,31 @@ if ('serviceWorker' in navigator) {
     $("jm-profit").textContent = money(profit);
     $("jm-investment").textContent = money(reinvestment);
     $("jm-available").textContent = money(available);
+    const now = new Date();
 
+    const monthlyIncome = transactions
+      .filter(t => {
+        const date = new Date(t.date);
+        return t.type === "income" &&
+          date.getMonth() === now.getMonth() &&
+          date.getFullYear() === now.getFullYear();
+      })
+      .reduce((sum, t) => sum + t.amount, 0);
+
+    const target = 10000;
+    const percentage = Math.min(100, monthlyIncome / target * 100);
+    const remaining = Math.max(0, target - monthlyIncome);
+
+    $("monthly-goal-progress").textContent =
+      money(monthlyIncome) + " / " + money(target);
+
+    $("monthly-goal-bar").style.width = percentage + "%";
+
+    $("monthly-goal-remaining").textContent =
+      remaining > 0
+        ? money(remaining) + " remaining"
+        : "Monthly target achieved!";
+    
     // Build the transaction list without inserting user text as HTML.
     const list = $("jm-transactions");
     list.replaceChildren();
