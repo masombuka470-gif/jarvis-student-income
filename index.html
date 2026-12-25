@@ -752,7 +752,7 @@ async function askCIRILA() {
   let reply = "";
 
   try {
-    if (navigator.onLine && getGroqKey()) {
+    if (navigator.onLine) { 
       reply = await callGroq(q);
     } else {
       reply = localBrain(q);
