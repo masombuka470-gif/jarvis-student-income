@@ -773,35 +773,40 @@ async function askCIRILA() {
   }
 }
 
+
 async function callGroq(userMessage) {
   const messages = [
     { role: "system", content: buildSystemPrompt() },
-    ...chatHistory.slice(-12).map(m => ({ role: m.role, content: m.content }))
+    ...chatHistory.slice(-12).map(m => ({
+      role: m.role,
+      content: m.content
+    }))
   ];
 
-  const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "Authorization": `Bearer ${getGroqKey()}`
-    },
-    body: JSON.stringify({
-      model: GROQ_MODEL,
-      messages,
-      temperature: 0.7,
-      max_tokens: 800
-    })
-  });
-
-  if (!res.ok) {
-    const err = await res.text();
-    throw new Error(err);
-  }
+  const res = await fetch(
+    "https://bitter-darkness-5f4b.masombuka470.workers.dev",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ messages })
+    }
+  );
 
   const data = await res.json();
+
+  if (!res.ok) {
+    throw new Error(data.error || "CIRILA AI request failed");
+  }
+
+  if (!data.choices?.[0]?.message?.content) {
+    throw new Error("Invalid AI response");
+  }
+
   return data.choices[0].message.content.trim();
 }
-
+  
 function localBrain(q) {
   const lower = q.toLowerCase();
 
