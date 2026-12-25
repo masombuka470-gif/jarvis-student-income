@@ -539,7 +539,7 @@ input:focus, textarea:focus, select:focus {
 </header>
 
 <!-- CIRILA CENTRAL AI CORE -->
-  <section id="assistant" hidden>
+  <section id="assistant-core" hidden> 
   <div class="card">
     <h2>CIRILA Assistant</h2>
     
@@ -563,11 +563,8 @@ input:focus, textarea:focus, select:focus {
     <div id="chat-box" style="height:320px;overflow-y:auto;padding:12px;background:#061426;border-radius:12px;border:1px solid #164968;margin-bottom:12px;"></div>
 
     <textarea id="question" rows="2" placeholder="Ask CIRILA anything about making money, leads, messages..."></textarea>
-    
-    <div class="row" style="margin-top:8px;">
-      <button class="primary" onclick="askCIRILA()">Send</button>
-      <button onclick="voiceInput()">🎙 Speak</button>
-    </div>
+
+   <div class="row"><button class="primary" onclick="askCIRILA()">Ask CIRILA</button><button onclick="voiceInput()">🎙 Speak</button></div> 
   </div>
   </section> 
 <!-- END CIRILA CENTRAL AI CORE -->
@@ -619,7 +616,7 @@ input:focus, textarea:focus, select:focus {
 <button onclick="copyMessage()">Copy message</button></div>
 </section>
 
-<section id="assistant" hidden>
+<section id="assistant-legacy" hidden> 
 <div class="card"><h2>CIRILA Assistant</h2>
 <p class="muted">Try typing a question or using voice input if supported by your browser.</p>
 <textarea id="question" rows="3" placeholder="e.g. Give me three ways to earn money with no capital"></textarea>
@@ -633,7 +630,20 @@ input:focus, textarea:focus, select:focus {
 const get=(k,d=[])=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
 const put=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
 let incomes=get('j_income'),leads=get('j_leads');
-function show(id){document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==id);if(id==='home')render();if(id==='income')renderIncome();if(id==='leads')renderLeads();window.scrollTo(0,0)}
+function show(id) {
+  document.querySelectorAll('main section').forEach(s => {
+    s.hidden = s.id !== id;
+  });
+
+  const core = document.getElementById('assistant-core');
+  if (core) core.hidden = id !== 'assistant';
+
+  if (id === 'home') render();
+  if (id === 'income') renderIncome();
+  if (id === 'leads') renderLeads();
+
+  window.scrollTo(0, 0);
+}
 function money(n){return 'R'+Number(n||0).toLocaleString('en-ZA',{minimumFractionDigits:2,maximumFractionDigits:2})}
 function render(){document.getElementById('total').textContent=money(incomes.reduce((s,x)=>s+Number(x.amount),0));document.getElementById('count').textContent=incomes.length;document.getElementById('leadcount').textContent=leads.length}
 function addIncome(){let amount=Number(document.getElementById('amount').value),source=document.getElementById('source').value.trim();if(amount<=0||!source)return alert('Enter a positive amount and its source.');incomes.unshift({amount,source,date:new Date().toLocaleDateString()});put('j_income',incomes);document.getElementById('amount').value='';document.getElementById('source').value='';renderIncome();render()}
